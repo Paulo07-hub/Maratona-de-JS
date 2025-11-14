@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Soma 15 números</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;width:300px;margin:5px;}
+</style>
+</head>
+<body>
+<h2>Soma de 15 números</h2>
+<input id="nums" placeholder="Digite 15 números separados por vírgula">
+<button onclick="somar()">Somar</button>
+<div id="res"></div>
+<script>
+function somar(){
+  let arr=document.getElementById("nums").value.split(",").map(Number);
+  let soma=arr.reduce((a,b)=>a+b,0);
+  res.innerText=`Soma: ${soma}`;
+}
+</script>
+</body>
+</html>

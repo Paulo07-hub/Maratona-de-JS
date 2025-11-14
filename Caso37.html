@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Média, Maior e Menor</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>10 Números: Média, Maior e Menor</h2>
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let soma=0, max=-Infinity, min=Infinity;
+  for(let i=1;i<=10;i++){
+    let n=parseInt(prompt(`Digite o ${i}º número:`));
+    soma+=n;
+    if(n>max) max=n;
+    if(n<min) min=n;
+  }
+  let media=(soma/10).toFixed(2);
+  res.innerText=`Média: ${media}\nMaior: ${max}\nMenor: ${min}`;
+}
+</script>
+</body>
+</html>

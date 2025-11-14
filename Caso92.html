@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Soma pares e primos</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px;width:50px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto;}
+</style>
+</head>
+<body>
+<h2>Soma de Pares e Primos</h2>
+<input id="n1" type="number"><input id="n2" type="number"><input id="n3" type="number"><input id="n4" type="number"><input id="n5" type="number"><br>
+<input id="n6" type="number"><input id="n7" type="number"><input id="n8" type="number"><input id="n9" type="number"><input id="n10" type="number"><br>
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function primo(n){if(n<2)return false;for(let i=2;i<=Math.sqrt(n);i++)if(n%i===0)return false;return true;}
+function calcular(){
+  let nums=[];
+  for(let i=1;i<=10;i++) nums.push(parseInt(document.getElementById("n"+i).value));
+  let somaP=nums.filter(n=>n%2===0).reduce((a,b)=>a+b,0);
+  let somaPr=nums.filter(n=>primo(n)).reduce((a,b)=>a+b,0);
+  res.innerText=`Soma pares: ${somaP}\nSoma primos: ${somaPr}`;
+}
+</script>
+</body>
+</html>

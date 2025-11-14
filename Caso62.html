@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Produto Ímpares</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Produto dos inteiros ímpares de 1 a 15</h2>
+<button onclick="produto()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function produto(){
+  let prod=1;
+  for(let i=1;i<=15;i+=2) prod*=i;
+  res.innerText=`Produto dos números ímpares de 1 a 15: ${prod}`;
+}
+</script>
+</body>
+</html>

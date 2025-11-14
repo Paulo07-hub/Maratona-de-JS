@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Transformar Frase</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px;width:300px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;white-space:pre;}
+</style>
+</head>
+<body>
+<h2>Transformar Consoantes e Vogais</h2>
+<input id="frase" placeholder="Digite uma frase">
+<button onclick="transformar()">Transformar</button>
+<pre id="res"></pre>
+<script>
+function transformar(){
+  let f=document.getElementById("frase").value;
+  let out=f.split("").map(c=>{
+    if(/[aeiouAEIOU]/.test(c)) return "!";
+    else if(/[a-zA-Z]/.test(c)) return c.toUpperCase();
+    else return c;
+  }).join("");
+  res.innerText=out;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Média Final Alunos</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Média Final de Alunos</h2>
+<button onclick="mediaAlunos()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function mediaAlunos(){
+  let aprovados=0, reprovados=0, total=0, texto="";
+  while(true){
+    let matricula=parseInt(prompt("Matrícula do aluno (9999 para encerrar):"));
+    if(matricula===9999) break;
+    let n1=parseFloat(prompt("Nota 1:"));
+    let n2=parseFloat(prompt("Nota 2:"));
+    let n3=parseFloat(prompt("Nota 3:"));
+    let media=(2*n1 + 3*n2 + 4*n3)/9;
+    let status=(media>=5)?"APROVADO":"REPROVADO";
+    if(media>=5) aprovados++; else reprovados++;
+    total++;
+    texto+=`Matrícula: ${matricula}, Média: ${media.toFixed(2)}, ${status}\n`;
+  }
+  texto+=`\nTotal de alunos: ${total}\nAprovados: ${aprovados}\nReprovados: ${reprovados}`;
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

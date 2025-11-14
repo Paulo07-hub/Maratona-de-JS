@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Pares entre 31 e 85</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:40px}
+button{padding:8px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Números Pares entre 31 e 85</h2>
+<button onclick="calcular()">Mostrar</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let pares="", soma=0;
+  for(let i=31;i<=85;i++){
+    if(i%2===0){ pares+=i+" "; soma+=i; }
+  }
+  res.innerText=`${pares}\n\nSoma dos pares: ${soma}`;
+}
+</script>
+</body>
+</html>

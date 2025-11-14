@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Menu Operações</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,select,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Menu de Operações</h2>
+<input id="num" type="number" placeholder="Digite um número">
+<select id="op">
+<option value="fat">Fatorial</option>
+<option value="par">Par ou Ímpar</option>
+<option value="primo">Verificar Primo</option>
+</select>
+<button onclick="menu()">Executar</button>
+<pre id="res"></pre>
+<script>
+function menu(){
+  let n=parseInt(document.getElementById("num").value);
+  let op=document.getElementById("op").value;
+  if(op==="fat"){
+    let f=1;
+    for(let i=1;i<=n;i++) f*=i;
+    res.innerText=`Fatorial de ${n} = ${f}`;
+  } else if(op==="par"){
+    res.innerText=n%2===0?`${n} é par`:`${n} é ímpar`;
+  } else if(op==="primo"){
+    if(n<2){res.innerText=`${n} não é primo`; return;}
+    let primo=true;
+    for(let i=2;i<=Math.sqrt(n);i++) if(n%i===0) primo=false;
+    res.innerText=primo?`${n} é primo`:`${n} não é primo`;
+  }
+}
+</script>
+</body>
+</html>

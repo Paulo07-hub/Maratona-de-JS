@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><title>Fibonacci</title>
+<style>body{text-align:center;font-family:Arial;margin-top:50px}button{padding:8px;margin:5px}</style>
+</head>
+<body>
+<h2>15 Primeiros da Série Fibonacci</h2>
+<button onclick="fibo()">Mostrar</button>
+<p id="res"></p>
+<script>
+function fibo(){
+ let a=0,b=1,serie=[a,b];
+ for(let i=2;i<15;i++){
+   let c=a+b;
+   serie.push(c);
+   a=b;b=c;
+ }
+ res.innerText=serie.join(", ");
+}
+</script>
+</body>
+</html>

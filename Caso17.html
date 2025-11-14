@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Números Primos</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    /* Remove as setas do input number */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield; /* Para Firefox */
+    }
+  </style>  
+</head>
+<body>
+  <h2>Números Primos até N</h2>
+  <input type="number" id="n" placeholder="Digite N">
+  <button onclick="mostrarPrimos()">Mostrar</button>
+  <p id="res"></p>
+
+  <script>
+    function ehPrimo(num) {
+      if (num < 2) return false;
+      for (let i = 2; i <= Math.sqrt(num); i++)
+        if (num % i === 0) return false;
+      return true;
+    }
+
+    function mostrarPrimos() {
+      let N = parseInt(n.value);
+      let primos = [], div = 0;
+      for (let i = 1; i <= N; i++) {
+        div++;
+        if (ehPrimo(i)) primos.push(i);
+      }
+      res.innerText = `Primos: ${primos.join(", ")}\nDivisões: ${div}`;
+    }
+  </script>
+</body>
+</html>

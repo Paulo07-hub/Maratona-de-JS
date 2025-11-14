@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Número por Extenso</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Número por Extenso</h2>
+<input id="num" type="number" placeholder="Digite um número de 20 a 99">
+<button onclick="porExtenso()">Mostrar</button>
+<pre id="res"></pre>
+<script>
+function porExtenso(){
+  let n=parseInt(document.getElementById("num").value);
+  if(n<20 || n>99){res.innerText="Número inválido"; return;}
+  let dezenas=["","Dez","Vinte","Trinta","Quarenta","Cinquenta","Sessenta","Setenta","Oitenta","Noventa"];
+  let unidades=["","Um","Dois","Três","Quatro","Cinco","Seis","Sete","Oito","Nove"];
+  let dez=Math.floor(n/10);
+  let uni=n%10;
+  let texto=dezenas[dez];
+  if(uni>0) texto+=" e "+unidades[uni];
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

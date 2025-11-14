@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Contagem Regressiva</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px;width:100px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto;}
+</style>
+</head>
+<body>
+<h2>Contagem Regressiva</h2>
+<input id="num" type="number">
+<button onclick="contar()">Executar</button>
+<pre id="res"></pre>
+<script>
+function contar(){
+  let n=parseInt(document.getElementById("num").value);
+  let out="";
+  for(let i=n;i>=0;i-=2) out+=i+" ";
+  res.innerText=out;
+}
+</script>
+</body>
+</html>

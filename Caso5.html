@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  margin-top: 50px;
+}
+input, select, button {
+  padding: 8px;
+  margin: 5px;
+  font-size: 16px;
+}
+
+/* Remover setas do input number */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield; /* Firefox */
+}
+</style>
+</head>
+<body>
+
+<h2>Calculadora Simples</h2>
+<input id="n1" type="number" step="any" placeholder="1º número">
+<select id="op">
+  <option value="+">+</option>
+  <option value="-">-</option>
+  <option value="*">*</option>
+  <option value="/">/</option>
+</select>
+<input id="n2" type="number" step="any" placeholder="2º número">
+<br>
+<button onclick="calcular()">Calcular</button>
+<p id="res"></p>
+
+<script>
+function calcular(){
+  let a = parseFloat(document.getElementById("n1").value);
+  let b = parseFloat(document.getElementById("n2").value);
+  let op = document.getElementById("op").value;
+  let r;
+
+  if (isNaN(a) || isNaN(b)) {
+    document.getElementById("res").innerText = "Digite números válidos!";
+    return;
+  }
+
+  switch(op){
+    case '+': r = a + b; break;
+    case '-': r = a - b; break;
+    case '*': r = a * b; break;
+    case '/': r = b != 0 ? a / b : "Erro: divisão por zero"; break;
+  }
+  document.getElementById("res").innerText = "Resultado: " + r;
+}
+</script>
+
+</body>
+</html>
+

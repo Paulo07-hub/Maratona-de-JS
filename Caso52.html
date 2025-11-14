@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Divisão por 2</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Divisão sucessiva por 2</h2>
+<input type="number" id="num" placeholder="Digite um número">
+<button onclick="dividir()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function dividir(){
+  let n=parseFloat(num.value);
+  if(n<=0){ res.innerText="Número inválido"; return; }
+  let cont=0;
+  while(n>=1){
+    n/=2;
+    cont++;
+  }
+  res.innerText=`Último resultado <1: ${n}\nDivisões efetuadas: ${cont}`;
+}
+</script>
+</body>
+</html>

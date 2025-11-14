@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Média Positivos</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    /* Remove as setas do input number */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield; /* Firefox */
+    }
+  </style>
+</head>
+<body>
+  <h2>Média de Valores Positivos</h2>
+  <input type="number" id="num" placeholder="Digite um número">
+  <button onclick="adicionar()">Adicionar</button>
+  <p id="res"></p>
+
+  <script>
+    let valores = [];
+    function adicionar() {
+      let n = parseFloat(num.value);
+      if (n >= 0) {
+        valores.push(n);
+        res.innerText = "Valores: " + valores.join(", ");
+      } else {
+        let soma = 0;
+        for (let v of valores) soma += v;
+        let media = soma / valores.length;
+        res.innerText = "Média dos positivos: " + media.toFixed(2);
+        valores = [];
+      }
+      num.value = "";
+    }
+  </script>
+</body>
+</html>
+

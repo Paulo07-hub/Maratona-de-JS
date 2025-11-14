@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Fibonacci N termos</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Fibonacci N termos</h2>
+<input type="number" id="n" placeholder="Digite N ≥ 2">
+<button onclick="fib()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function fib(){
+  let N=parseInt(n.value);
+  if(N<2){ res.innerText="N deve ser ≥ 2"; return; }
+  let a=0,b=1,texto=a+", "+b;
+  for(let i=3;i<=N;i++){
+    let c=a+b;
+    texto+=", "+c;
+    a=b; b=c;
+  }
+  res.innerText=`${N} primeiros termos: ${texto}`;
+}
+</script>
+</body>
+</html>

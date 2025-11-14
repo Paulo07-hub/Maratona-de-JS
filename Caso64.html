@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Hotel</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Hotel - Cálculo de Diárias</h2>
+<button onclick="hotel()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function hotel(){
+  let totalHotel=0, texto="";
+  for(let i=1;i<=30;i++){
+    let nome=prompt(`Cliente ${i} - Nome:`);
+    let dias=parseInt(prompt(`Cliente ${i} - Número de diárias:`));
+    let taxa=0;
+    if(dias<15) taxa=4;
+    else if(dias===15) taxa=3.6;
+    else taxa=3;
+    let total=(50+dias*taxa)*dias;
+    totalHotel+=total;
+    texto+=`Cliente: ${nome}, Total: R$ ${total.toFixed(2)}\n`;
+  }
+  texto+=`\nTotal ganho pelo hotel: R$ ${totalHotel.toFixed(2)}`;
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

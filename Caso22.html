@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Maior Valor do Vetor</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    input, button {
+        padding: 8px;
+        margin: 5px;
+    }
+    #resultado {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h2>Digite 20 números positivos</h2>
+<input type="number" id="numInput" placeholder="Digite um número positivo">
+<button onclick="adicionarNumero()">Adicionar Número</button>
+<p id="contador">Números adicionados: 0/20</p>
+
+<button onclick="mostrarMaior()">Mostrar Maior Valor</button>
+
+<p id="resultado"></p>
+
+<script>
+let Q = [];
+let tamanho = 20;
+
+function adicionarNumero() {
+    let num = parseInt(document.getElementById("numInput").value);
+    if (isNaN(num) || num <= 0) {
+        alert("Digite um número positivo válido!");
+        return;
+    }
+
+    if (Q.length < tamanho) {
+        Q.push(num);
+        document.getElementById("contador").innerText = `Números adicionados: ${Q.length}/20`;
+        document.getElementById("numInput").value = "";
+    } else {
+        alert("Você já adicionou 20 números!");
+    }
+}
+
+function mostrarMaior() {
+    if (Q.length === 0) {
+        alert("Nenhum número foi adicionado!");
+        return;
+    }
+
+    let maior = Q[0];
+    let posicao = 0;
+
+    for (let i = 1; i < Q.length; i++) {
+        if (Q[i] > maior) {
+            maior = Q[i];
+            posicao = i;
+        }
+    }
+
+    document.getElementById("resultado").innerText = `Maior valor: ${maior}, Posição: ${posicao}`;
+}
+</script>
+
+</body>
+</html>

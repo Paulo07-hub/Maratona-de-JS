@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Elevador</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Controle de Elevador</h2>
+<button onclick="elevador()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function elevador(){
+  let nAndares=parseInt(prompt("Número de andares:"));
+  let dentro=0;
+  for(let i=1;i<=nAndares;i++){
+    let entrou=parseInt(prompt(`Andar ${i}: número de pessoas que entraram:`));
+    let saiu=parseInt(prompt(`Andar ${i}: número de pessoas que saíram:`));
+    dentro += entrou - saiu;
+    if(dentro>15){
+      let excesso=dentro-15;
+      dentro=15;
+      alert(`EXCESSO DE PASSAGEIROS. Devem sair: ${excesso}`);
+    }
+  }
+  res.innerText=`Pessoas que irão descer no último andar: ${dentro}`;
+}
+</script>
+</body>
+</html>

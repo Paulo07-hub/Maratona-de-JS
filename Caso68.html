@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Índice da Palavra</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Índice da Palavra</h2>
+<input id="frase" placeholder="Digite a frase">
+<input id="palavra" placeholder="Palavra a procurar">
+<button onclick="indice()">Encontrar Índice</button>
+<pre id="res"></pre>
+<script>
+function indice(){
+  let f=document.getElementById("frase").value;
+  let p=document.getElementById("palavra").value;
+  let arr=f.split(" ");
+  let idx=arr.indexOf(p);
+  if(idx===-1) res.innerText="Palavra não encontrada";
+  else res.innerText=`A palavra "${p}" está na posição ${idx+1}`;
+}
+</script>
+</body>
+</html>

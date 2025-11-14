@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Salários</title>
+<style>body{text-align:center;font-family:Arial;margin-top:30px}button{padding:8px;margin:5px}pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}</style>
+</head>
+<body>
+<h2>Média e Extremos de Salários</h2>
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let qtd=parseInt(prompt("Quantidade de funcionários:"));
+  let soma=0, max=-Infinity, min=Infinity;
+  for(let i=1;i<=qtd;i++){
+    let nome=prompt(`Nome do funcionário ${i}:`);
+    let sal=parseFloat(prompt(`Salário de ${nome}:`));
+    soma+=sal;
+    if(sal>max) max=sal;
+    if(sal<min) min=sal;
+  }
+  let media=(soma/qtd).toFixed(2);
+  res.innerText=`Média: ${media}\nMaior salário: ${max}\nMenor salário: ${min}`;
+}
+</script>
+</body>
+</html>

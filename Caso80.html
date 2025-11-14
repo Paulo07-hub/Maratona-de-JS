@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Losango/Triângulo</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,select,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto;white-space:pre;}
+</style>
+</head>
+<body>
+<h2>Desenhar Losango ou Triângulo</h2>
+<select id="figura">
+<option value="tri">Triângulo</option>
+<option value="los">Losango</option>
+</select>
+<input id="tamanho" type="number" placeholder="Tamanho em linhas">
+<button onclick="desenhar()">Desenhar</button>
+<pre id="res"></pre>
+<script>
+function desenhar(){
+  let tipo=document.getElementById("figura").value;
+  let n=parseInt(document.getElementById("tamanho").value);
+  let txt="";
+  if(tipo==="tri"){
+    for(let i=1;i<=n;i++){
+      txt+=" ".repeat(n-i)+"%".repeat(2*i-1)+"\n";
+    }
+  } else {
+    for(let i=1;i<=n;i++){
+      txt+=" ".repeat(n-i)+"%".repeat(2*i-1)+"\n";
+    }
+    for(let i=n-1;i>=1;i--){
+      txt+=" ".repeat(n-i)+"%".repeat(2*i-1)+"\n";
+    }
+  }
+  res.innerText=txt;
+}
+</script>
+</body>
+</html>

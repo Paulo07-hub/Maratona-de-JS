@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Soma 1 a 100</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:50px}
+button{padding:8px}
+</style>
+</head>
+<body>
+<h2>Soma dos números de 1 a 100</h2>
+<button onclick="somar()">Calcular</button>
+<p id="res"></p>
+<script>
+function somar(){
+  let soma=0;
+  for(let i=1;i<=100;i++) soma+=i;
+  res.innerText="Soma total: "+soma;
+}
+</script>
+</body>
+</html>

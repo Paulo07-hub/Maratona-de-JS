@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Soma e Contagem</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:50px}
+button{padding:8px}
+</style>
+</head>
+<body>
+<h2>50 Valores: Soma dos Positivos e Contagem dos Negativos</h2>
+<button onclick="executar()">Executar</button>
+<p id="res"></p>
+<script>
+function executar(){
+  let somaPos=0, contNeg=0;
+  for(let i=1;i<=50;i++){
+    let num=parseFloat(prompt(`Digite o ${i}º número:`));
+    if(num>0) somaPos+=num;
+    else if(num<0) contNeg++;
+  }
+  res.innerText=`Soma dos positivos: ${somaPos}\nQuantidade de negativos: ${contNeg}`;
+}
+</script>
+</body>
+</html>

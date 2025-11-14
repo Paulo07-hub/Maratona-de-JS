@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Busca de Nome</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    input, button {
+        padding: 8px;
+        margin: 5px;
+    }
+    #resultado {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h2>Cadastro de 10 Nomes</h2>
+<input type="text" id="nomeInput" placeholder="Digite um nome">
+<button onclick="adicionarNome()">Adicionar Nome</button>
+<p id="contador">Nomes cadastrados: 0/10</p>
+
+<h2>Verificar Nome</h2>
+<input type="text" id="nomeVerificar" placeholder="Digite um nome para verificar">
+<button onclick="verificarNome()">Verificar</button>
+
+<p id="resultado"></p>
+
+<script>
+let nomes = [];
+let maxNomes = 10;
+
+function adicionarNome() {
+    let nome = document.getElementById("nomeInput").value.trim();
+    if(nome === "") {
+        alert("Digite um nome válido!");
+        return;
+    }
+
+    if(nomes.length < maxNomes) {
+        nomes.push(nome);
+        document.getElementById("contador").innerText = `Nomes cadastrados: ${nomes.length}/10`;
+        document.getElementById("nomeInput").value = "";
+    } else {
+        alert("Você já cadastrou 10 nomes!");
+    }
+}
+
+function verificarNome() {
+    let nomeVerif = document.getElementById("nomeVerificar").value.trim();
+    if(nomeVerif === "") {
+        alert("Digite um nome válido!");
+        return;
+    }
+
+    if(nomes.includes(nomeVerif)) {
+        document.getElementById("resultado").innerText = "ACHEI";
+    } else {
+        document.getElementById("resultado").innerText = "NÃO ACHEI";
+    }
+}
+</script>
+
+</body>
+</html>

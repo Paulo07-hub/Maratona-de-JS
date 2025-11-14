@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Multiplicação Sem *</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Multiplicação Sem Usar *</h2>
+<input type="number" id="a" placeholder="Número A">
+<input type="number" id="b" placeholder="Número B">
+<button onclick="multiplicar()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function multiplicar(){
+  let x=parseInt(a.value);
+  let y=parseInt(b.value);
+  let resultado=0;
+  for(let i=0;i<Math.abs(y);i++){
+    resultado+=x;
+  }
+  if(y<0) resultado*=-1;
+  res.innerText=`${x} x ${y} = ${resultado}`;
+}
+</script>
+</body>
+</html>

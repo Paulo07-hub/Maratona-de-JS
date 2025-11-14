@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Pesquisa Restaurante</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Percentual de Uso do Restaurante</h2>
+<button onclick="pesquisa()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function pesquisa(){
+  let menos10=0, entre10e15=0, acima15=0, total=0;
+  while(true){
+    let n=parseInt(prompt("Número de vezes que usou o restaurante (-1 para encerrar):"));
+    if(n===-1) break;
+    total++;
+    if(n<10) menos10++;
+    else if(n<=15) entre10e15++;
+    else acima15++;
+  }
+  if(total===0){ res.innerText="Nenhum dado inserido."; return; }
+  res.innerText=`Percentual menos de 10 vezes: ${(menos10*100/total).toFixed(2)}%
+Percentual entre 10 e 15 vezes: ${(entre10e15*100/total).toFixed(2)}%
+Percentual acima de 15 vezes: ${(acima15*100/total).toFixed(2)}%`;
+}
+</script>
+</body>
+</html>

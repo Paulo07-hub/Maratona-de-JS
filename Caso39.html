@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Massa Radioativa</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Decaimento Radioativo</h2>
+<input type="number" id="massa" placeholder="Massa inicial em gramas">
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let m=parseFloat(massa.value);
+  if(m<=0){ res.innerText="Massa inválida."; return; }
+  let tempo=0;
+  while(m>=0.05){
+    m/=2;
+    tempo+=50;
+  }
+  res.innerText=`Tempo necessário: ${tempo} segundos`;
+}
+</script>
+</body>
+</html>

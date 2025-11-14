@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Calcular E</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Valor de E</h2>
+<input type="number" id="n" placeholder="Digite N">
+<button onclick="calcularE()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcularE(){
+  let N=parseInt(n.value);
+  if(N<0){ res.innerText="N inválido"; return; }
+  let E=1;
+  let fat=1;
+  for(let i=1;i<=N;i++){
+    fat*=i;
+    E+=1/fat;
+  }
+  res.innerText=`E = ${E.toFixed(6)}`;
+}
+</script>
+</body>
+</html>

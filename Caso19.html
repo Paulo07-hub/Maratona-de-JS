@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><title>Análise de String</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:50px}
+input,button{padding:8px;margin:5px;width:80%}
+</style>
+</head>
+<body>
+<h2>Análise de String</h2>
+<input id="texto" placeholder="Digite uma frase ou palavra">
+<br><button onclick="analisar()">Analisar</button>
+<pre id="res"></pre>
+<script>
+function analisar(){
+  let s=texto.value;
+  let vogais=(s.match(/[aeiouáéíóú]/gi)||[]).length;
+  let digitos=(s.match(/[0-9]/g)||[]).length;
+  let maius=s.toUpperCase();
+  let comUni=s.toLowerCase().startsWith("uni");
+  let comRio=s.toLowerCase().endsWith("rio");
+  let pal=s.toLowerCase().replace(/ /g,"")==s.toLowerCase().replace(/ /g,"").split("").reverse().join("");
+  let msg=`a) ${s.length} caracteres\n`;
+  msg+=`b) Maiúscula: ${maius}\n`;
+  msg+=`c) Vogais: ${vogais}\n`;
+  msg+=`d) Começa com UNI? ${comUni}\n`;
+  msg+=`e) Termina com RIO? ${comRio}\n`;
+  msg+=`f) Dígitos: ${digitos}\n`;
+  msg+=`g) É palíndromo? ${pal}\n`;
+  res.innerText=msg;
+}
+</script>
+</body>
+</html>

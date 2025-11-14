@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Palíndromo</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Verificar Palíndromo</h2>
+<input id="frase" placeholder="Digite uma frase">
+<button onclick="palindromo()">Verificar</button>
+<pre id="res"></pre>
+<script>
+function palindromo(){
+  let f=document.getElementById("frase").value.toLowerCase().replace(/[^a-z0-9]/g,"");
+  let inverso=f.split("").reverse().join("");
+  res.innerText=f===inverso ? "É palíndromo" : "Não é palíndromo";
+}
+</script>
+</body>
+</html>

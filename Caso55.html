@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Progressão Aritmética</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Progressão Aritmética</h2>
+<input type="number" id="n" placeholder="Número de termos">
+<input type="number" id="a1" placeholder="Primeiro termo">
+<input type="number" id="r" placeholder="Razão">
+<button onclick="pa()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function pa(){
+  let N=parseInt(n.value);
+  let a1v=parseFloat(a1.value);
+  let r=parseFloat(r.value);
+  let soma=0, texto="";
+  for(let i=0;i<N;i++){
+    let termo=a1v+i*r;
+    soma+=termo;
+    texto+=termo+"; ";
+  }
+  res.innerText=`Termos: ${texto}\nSoma: ${soma}`;
+}
+</script>
+</body>
+</html>

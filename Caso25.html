@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><title>Média até Negativo</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:50px}
+button{padding:8px;margin:5px}
+</style>
+</head>
+<body>
+<h2>Média de Valores Positivos</h2>
+<button onclick="calcular()">Calcular Média</button>
+<p id="res"></p>
+<script>
+function calcular(){
+  let soma=0, qtd=0;
+  while(true){
+    let valor=parseFloat(prompt("Digite um valor positivo (ou negativo para sair):"));
+    if(valor<0) break;
+    soma+=valor; qtd++;
+  }
+  let media=(qtd>0)?(soma/qtd).toFixed(2):0;
+  res.innerText=`Média dos valores: ${media}`;
+}
+</script>
+</body>
+</html>

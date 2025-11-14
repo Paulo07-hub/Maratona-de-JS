@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Frase em Asteriscos</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Frase em Asteriscos</h2>
+<input id="frase" placeholder="Digite a frase">
+<button onclick="asteriscos()">Mostrar</button>
+<pre id="res"></pre>
+<script>
+function asteriscos(){
+  let f=document.getElementById("frase").value;
+  let arr=f.split(" ");
+  let texto=arr.map(w=>"*".repeat(w.length)).join(" ");
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

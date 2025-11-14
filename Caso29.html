@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Múltiplos de 7</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:40px}
+button{padding:8px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Múltiplos de 7 menores que 1000</h2>
+<button onclick="mostrar()">Mostrar</button>
+<pre id="res"></pre>
+<script>
+function mostrar(){
+  let texto="";
+  for(let i=7;i<1000;i+=7){
+    texto += i + " ";
+  }
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

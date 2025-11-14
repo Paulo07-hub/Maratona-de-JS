@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Quadrados e Cubos</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Quadrados e Cubos de 0 a 10</h2>
+<button onclick="tabela()">Mostrar Tabela</button>
+<pre id="res"></pre>
+<script>
+function tabela(){
+  let texto="Número | Quadrado | Cubo\n";
+  for(let i=0;i<=10;i++){
+    texto+=`${i} | ${i*i} | ${i*i*i}\n`;
+  }
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

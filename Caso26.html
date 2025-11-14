@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Salário dos Professores</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Salário dos Professores</h2>
+<button onclick="calcular()">Iniciar Cadastro</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let totalHomens=0, totalMulheres=0, qtdHomens=0, qtdMulheres=0;
+  let lista="Cód | Sexo | Bruto | Líquido\n--------------------------------\n";
+  
+  while(true){
+    let cod = parseInt(prompt("Código do professor (99999 para sair):"));
+    if(cod===99999) break;
+    let sexo = prompt("Sexo (M/F):").toUpperCase();
+    let horas = parseFloat(prompt("Horas de aula no mês:"));
+    let bruto = horas * 30;
+    let desconto = (sexo==="M") ? bruto*0.10 : bruto*0.05;
+    let liquido = bruto - desconto;
+
+    lista += `${cod} | ${sexo} | R$${bruto.toFixed(2)} | R$${liquido.toFixed(2)}\n`;
+
+    if(sexo==="M"){ totalHomens+=liquido; qtdHomens++; }
+    else if(sexo==="F"){ totalMulheres+=liquido; qtdMulheres++; }
+  }
+
+  let mediaH = qtdHomens? (totalHomens/qtdHomens).toFixed(2):0;
+  let mediaM = qtdMulheres? (totalMulheres/qtdMulheres).toFixed(2):0;
+  
+  lista += "\nMédia salários homens: R$"+mediaH+"\nMédia salários mulheres: R$"+mediaM;
+  res.innerText = lista;
+}
+</script>
+</body>
+</html>

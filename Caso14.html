@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><title>Comparar Palavras</title>
+<style>body{text-align:center;font-family:Arial;margin-top:50px}input,button{padding:8px;margin:5px}</style>
+</head>
+<body>
+<h2>Comparar Duas Palavras</h2>
+<input id="p1" placeholder="Primeira palavra"><br>
+<input id="p2" placeholder="Segunda palavra"><br>
+<button onclick="comparar()">Comparar</button>
+<p id="res"></p>
+<script>
+function comparar(){
+ let a=p1.value.trim(),b=p2.value.trim();
+ let msg="";
+ if(a.toLowerCase()==b.toLowerCase()) msg="As palavras são iguais.";
+ else{
+   if(a.length>b.length) msg=`"${a}" é maior que "${b}".`;
+   else if(b.length>a.length) msg=`"${b}" é maior que "${a}".`;
+   else msg="As duas têm o mesmo comprimento.";
+   if(a.toLowerCase().includes(b.toLowerCase()))
+     msg+=" A segunda é substring da primeira.";
+ }
+ res.innerText=msg;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Crescimento Chico e Zé</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Crescimento Chico e Zé</h2>
+<button onclick="anos()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function anos(){
+  let chico=1.50, ze=1.10, cont=0;
+  while(ze<=chico){
+    chico+=0.02;
+    ze+=0.03;
+    cont++;
+  }
+  res.innerText=`Zé será maior que Chico em ${cont} anos.`;
+}
+</script>
+</body>
+</html>

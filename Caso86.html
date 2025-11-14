@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Duplicar Caracteres</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px;width:300px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;white-space:pre;}
+</style>
+</head>
+<body>
+<h2>Duplicar Caracteres</h2>
+<input id="frase" placeholder="Digite uma frase">
+<button onclick="duplicar()">Duplicar</button>
+<pre id="res"></pre>
+<script>
+function duplicar(){
+  let f=document.getElementById("frase").value;
+  res.innerText=f.split("").map(c=>c+c).join("");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Divisão sem /</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:40px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Divisão usando adição e subtração</h2>
+<input type="number" id="n1" placeholder="Num1">
+<input type="number" id="n2" placeholder="Num2">
+<button onclick="dividir()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function dividir(){
+  let num1=parseInt(n1.value);
+  let num2=parseInt(n2.value);
+  if(num2===0){ res.innerText="Divisão por zero inválida."; return; }
+  let quoc=0, resto=num1;
+  while(resto>=num2){
+    resto-=num2;
+    quoc++;
+  }
+  res.innerText=`Quociente = ${quoc}\nResto = ${resto}`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Hotéis Fazenda</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Hotéis Fazenda</h2>
+<button onclick="hoteis()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function hoteis(){
+  let mais15km=0, somaNaoAsf=0, qtdNaoAsf=0, infoAsf="";
+  while(true){
+    let nome=prompt("Nome do hotel (fim para encerrar):");
+    if(nome.toLowerCase()==="fim") break;
+    let distancia=parseFloat(prompt("Distância do centro (km):"));
+    let visitantes=parseInt(prompt("Número de visitantes no último feriado:"));
+    let acesso=parseInt(prompt("Tipo de acesso (0-não asfaltado, 1-asfaltado):"));
+    
+    if(distancia>15) mais15km++;
+    if(acesso===0){ somaNaoAsf+=visitantes; qtdNaoAsf++; }
+    if(acesso===1 && visitantes<1000){ infoAsf+=`Hotel: ${nome}, Distância: ${distancia}km\n`; }
+  }
+  let mediaNaoAsf = qtdNaoAsf? (somaNaoAsf/qtdNaoAsf).toFixed(2):0;
+  res.innerText=`Hotéis com mais de 15km: ${mais15km}
+Média visitantes (acesso não asfaltado): ${mediaNaoAsf}
+Hotéis asfaltados com menos de 1000 visitantes:\n${infoAsf}`;
+}
+</script>
+</body>
+</html>

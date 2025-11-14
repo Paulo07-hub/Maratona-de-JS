@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Conjugação ER</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Conjugação Presente ER</h2>
+<input id="verbo" placeholder="Digite um verbo ER">
+<button onclick="conjugar()">Conjugar</button>
+<pre id="res"></pre>
+<script>
+function conjugar(){
+  let v=document.getElementById("verbo").value.toLowerCase();
+  if(!v.endsWith("er")){res.innerText="Não é verbo ER"; return;}
+  let raiz=v.slice(0,-2);
+  let txt=`Eu ${raiz}o\nTu ${raiz}es\nEle ${raiz}e\nEla ${raiz}e\nNós ${raiz}emos\nVós ${raiz}eis\nEles ${raiz}em\nElas ${raiz}em`;
+  res.innerText=txt;
+}
+</script>
+</body>
+</html>

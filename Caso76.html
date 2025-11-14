@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Substituir Última Ocorrência</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Substituir Última Ocorrência</h2>
+<input id="frase" placeholder="Frase">
+<input id="antiga" placeholder="Palavra antiga">
+<input id="nova" placeholder="Palavra nova">
+<button onclick="substituir()">Substituir</button>
+<pre id="res"></pre>
+<script>
+function substituir(){
+  let f=document.getElementById("frase").value;
+  let a=document.getElementById("antiga").value;
+  let n=document.getElementById("nova").value;
+  let idx=f.lastIndexOf(a);
+  if(idx===-1) res.innerText="Palavra não encontrada";
+  else res.innerText=f.slice(0,idx)+n+f.slice(idx+a.length);
+}
+</script>
+</body>
+</html>

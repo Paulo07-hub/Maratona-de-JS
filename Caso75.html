@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Primeira e Última Letra</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Primeira e Última Letra</h2>
+<input id="palavra" placeholder="Digite palavras">
+<button onclick="letras()">Mostrar Letras</button>
+<pre id="res"></pre>
+<script>
+function letras(){
+  let texto="";
+  while(true){
+    let p=prompt("Digite uma palavra (começa com 'f' para terminar):");
+    if(!p) break;
+    texto+=`${p[0]} - ${p[p.length-1]}\n`;
+    if(p[0].toLowerCase()==='f') break;
+  }
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

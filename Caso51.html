@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Média de Salários</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Média, Maior e Menor Salário</h2>
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let soma=0, cont=0, max=-Infinity, min=Infinity;
+  while(true){
+    let nome=prompt("Nome do funcionário (fim para encerrar):");
+    if(nome.toLowerCase()==="fim") break;
+    let salario=parseFloat(prompt(`Salário de ${nome}:`));
+    soma+=salario; cont++;
+    if(salario>max) max=salario;
+    if(salario<min) min=salario;
+  }
+  let media=(cont>0)?(soma/cont).toFixed(2):0;
+  res.innerText=`Média: ${media}\nMaior salário: ${max}\nMenor salário: ${min}`;
+}
+</script>
+</body>
+</html>

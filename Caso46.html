@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Soma 1 a 10</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:40px}
+button{padding:8px;margin:5px}
+</style>
+</head>
+<body>
+<h2>Soma de 1 a 10 (do..while)</h2>
+<button onclick="somar()">Calcular</button>
+<p id="res"></p>
+<script>
+function somar(){
+  let x=1, soma=0;
+  do{
+    soma+=x;
+    x++;
+  }while(x<=10);
+  res.innerText=`Soma dos números de 1 a 10: ${soma}`;
+}
+</script>
+</body>
+</html>

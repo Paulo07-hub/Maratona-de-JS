@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Somar Sem +</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;width:100px;margin:5px;}
+</style>
+</head>
+<body>
+<h2>Somar Sem +</h2>
+<input id="a" type="number"><input id="b" type="number">
+<button onclick="somar()">Somar</button>
+<div id="res"></div>
+<script>
+function somar(){
+  let x=parseInt(document.getElementById("a").value);
+  let y=parseInt(document.getElementById("b").value);
+  while(y!==0){
+    let carry=x&y;
+    x=x^y;
+    y=carry<<1;
+  }
+  res.innerText=`Soma: ${x} | ${x%2===0?'Par':'Ímpar'}`;
+}
+</script>
+</body>
+</html>

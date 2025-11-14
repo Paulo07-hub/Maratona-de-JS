@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Tabuada 1 a 13</title>
+<style>body{text-align:center;font-family:Arial;margin-top:30px}button,input{padding:8px;margin:5px}pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}</style>
+</head>
+<body>
+<h2>Tabuada de 1 até 13</h2>
+<input type="number" id="num" placeholder="Digite um número">
+<button onclick="tabuada()">Gerar</button>
+<pre id="res"></pre>
+<script>
+function tabuada(){
+  let n=parseInt(num.value);
+  let texto="";
+  for(let i=1;i<=13;i++){
+    texto+=`${n} x ${i} = ${n*i}\n`;
+  }
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

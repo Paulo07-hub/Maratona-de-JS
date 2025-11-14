@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Iniciais do Nome</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Iniciais do Nome</h2>
+<input id="nome" placeholder="Digite o nome completo">
+<button onclick="iniciais()">Mostrar Iniciais</button>
+<pre id="res"></pre>
+<script>
+function iniciais(){
+  let nome=document.getElementById("nome").value.toUpperCase();
+  let ignore=["DO","DA","DOS","DAS","DE","DI","DU","E"];
+  let arr=nome.split(" ").filter(w=>!ignore.includes(w));
+  let texto=arr.map(w=>w[0]).join("");
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

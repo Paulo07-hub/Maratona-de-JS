@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><title>Ordenar Nomes</title>
+<style>body{text-align:center;font-family:Arial;margin-top:50px}input,button{padding:8px;margin:5px}</style>
+</head>
+<body>
+<h2>Ordenar Lista de Nomes</h2>
+<input id="nomes" placeholder="Ex: Ana,Paulo,João,Maria"><br>
+<button onclick="ordenar()">Ordenar</button>
+<p id="res"></p>
+<script>
+function ordenar(){
+ let lista=nomes.value.split(",").map(n=>n.trim());
+ lista.sort((a,b)=>a.localeCompare(b));
+ res.innerText="Ordem alfabética: "+lista.join(", ");
+}
+</script>
+</body>
+</html>

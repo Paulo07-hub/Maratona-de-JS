@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Contar Espaços</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Contar Espaços em Branco</h2>
+<input id="frase" placeholder="Digite uma frase">
+<button onclick="espacos()">Contar</button>
+<pre id="res"></pre>
+<script>
+function espacos(){
+  let f=document.getElementById("frase").value;
+  let cont=(f.match(/ /g)||[]).length;
+  res.innerText=`Número de espaços: ${cont}`;
+}
+</script>
+</body>
+</html>

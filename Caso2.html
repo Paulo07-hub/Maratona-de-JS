@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Média de 3 Números</title>
+<style>
+  body { font-family: Arial; text-align: center; margin-top: 50px; }
+  input, button { padding: 8px; margin: 5px; font-size: 16px; }
+
+  /* Remover setas do input number */
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] {
+    -moz-appearance: textfield; /* Firefox */
+  }
+
+  #resultado { margin-top: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Cálculo da Média</h2>
+<p>Digite três números inteiros:</p>
+
+<input type="number" id="n1" placeholder="Primeiro número"><br>
+<input type="number" id="n2" placeholder="Segundo número"><br>
+<input type="number" id="n3" placeholder="Terceiro número"><br>
+
+<button onclick="calcularMedia()">Calcular Média</button>
+
+<p id="resultado"></p>
+
+<script>
+function calcularMedia() {
+  let n1 = parseFloat(document.getElementById("n1").value);
+  let n2 = parseFloat(document.getElementById("n2").value);
+  let n3 = parseFloat(document.getElementById("n3").value);
+
+  if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+    document.getElementById("resultado").innerText = "Por favor, digite todos os números!";
+    return;
+  }
+
+  let media = (n1 + n2 + n3) / 3;
+  document.getElementById("resultado").innerText = "Média: " + media.toFixed(2);
+}
+</script>
+
+</body>
+</html>
+

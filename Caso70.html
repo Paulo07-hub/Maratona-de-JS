@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Data por Extenso</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Data por Extenso</h2>
+<input id="data" placeholder="dd/mm/aaaa">
+<button onclick="dataExtenso()">Mostrar</button>
+<pre id="res"></pre>
+<script>
+function dataExtenso(){
+  let d=document.getElementById("data").value;
+  let partes=d.split("/");
+  let dia=partes[0], mes=parseInt(partes[1]), ano=partes[2];
+  let meses=["Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+             "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  res.innerText=`Você nasceu em ${dia} de ${meses[mes-1]} de ${ano}`;
+}
+</script>
+</body>
+</html>

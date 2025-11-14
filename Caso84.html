@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Contar Nomes</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+select{width:200px;height:100px;}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Listbox Nomes</h2>
+<input id="nome" placeholder="Digite o nome">
+<button onclick="adicionar()">Adicionar</button><br>
+<select id="lista" multiple></select>
+<pre id="res"></pre>
+<script>
+let nomes={};
+function adicionar(){
+  let n=document.getElementById("nome").value.toLowerCase();
+  nomes[n]=nomes[n]?nomes[n]+1:1;
+  let sel=document.getElementById("lista");
+  sel.innerHTML="";
+  for(let k in nomes){
+    sel.innerHTML+=`<option>${k} (${nomes[k]})</option>`;
+  }
+  let valores=Object.values(nomes);
+  let max=Math.max(...valores);
+  let min=Math.min(...valores);
+  let mais=Object.keys(nomes).filter(k=>nomes[k]===max).join(", ");
+  let menos=Object.keys(nomes).filter(k=>nomes[k]===min).join(", ");
+  res.innerText=`Mais inserido: ${mais} (${max})\nMenos inserido: ${menos} (${min})`;
+}
+</script>
+</body>
+</html>

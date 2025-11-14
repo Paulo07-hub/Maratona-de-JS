@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Tabela Fatorial</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px;width:100px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto;white-space:pre;}
+</style>
+</head>
+<body>
+<h2>Tabela de Valores e Fatoriais</h2>
+<input id="n" type="number" placeholder="Quantos valores?">
+<button onclick="tabela()">Gerar</button>
+<pre id="res"></pre>
+<script>
+function fatorial(x){let f=1;for(let i=1;i<=x;i++) f*=i; return f;}
+function tabela(){
+  let n=parseInt(document.getElementById("n").value);
+  let out="Valor  Fatorial\n";
+  for(let i=1;i<=n;i++){
+    out+=i+"    "+fatorial(i)+"\n";
+  }
+  res.innerText=out;
+}
+</script>
+</body>
+</html>

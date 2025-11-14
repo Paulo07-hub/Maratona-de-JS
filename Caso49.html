@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Peso e Altura</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Pessoa mais pesada e mais alta</h2>
+<button onclick="comparar()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function comparar(){
+  let pessoas=[];
+  for(let i=1;i<=2;i++){
+    let nome=prompt(`Nome da pessoa ${i}:`);
+    let altura=parseFloat(prompt(`Altura de ${nome} (m):`));
+    let peso=parseFloat(prompt(`Peso de ${nome} (kg):`));
+    pessoas.push({nome, altura, peso});
+  }
+  let maisPesada = (pessoas[0].peso>pessoas[1].peso)?pessoas[0]:pessoas[1];
+  let maisAlta = (pessoas[0].altura>pessoas[1].altura)?pessoas[0]:pessoas[1];
+  res.innerText=`Mais pesada: ${maisPesada.nome}, Peso: ${maisPesada.peso}kg
+Mais alta: ${maisAlta.nome}, Altura: ${maisAlta.altura}m`;
+}
+</script>
+</body>
+</html>

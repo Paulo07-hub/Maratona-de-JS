@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Textbox Validação</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,select,button{padding:5px;margin:5px;width:200px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Textbox Validação</h2>
+<input id="txt" placeholder="Digite algo">
+<select id="tipo">
+<option value="num">Apenas números</option>
+<option value="text">Apenas texto</option>
+<option value="pares">Apenas números pares</option>
+<option value="vogais">Apenas vogais</option>
+<option value="primos">Apenas números primos</option>
+</select>
+<button onclick="validar()">Validar</button>
+<pre id="res"></pre>
+<script>
+function validar(){
+  let v=document.getElementById("txt").value;
+  let tipo=document.getElementById("tipo").value;
+  let resTxt="Inválido";
+  function primo(n){if(n<2)return false;for(let i=2;i<=Math.sqrt(n);i++)if(n%i===0)return false;return true;}
+  if(tipo==="num") resTxt=/^\d+$/.test(v)?"Válido":"Inválido";
+  else if(tipo==="text") resTxt=/^[a-zA-Z]+$/.test(v)?"Válido":"Inválido";
+  else if(tipo==="pares") resTxt=/^\d+$/.test(v) && parseInt(v)%2===0?"Válido":"Inválido";
+  else if(tipo==="vogais") resTxt=/^[aeiouAEIOU]+$/.test(v)?"Válido":"Inválido";
+  else if(tipo==="primos") resTxt=/^\d+$/.test(v) && primo(parseInt(v))?"Válido":"Inválido";
+  res.innerText=resTxt;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maior, Menor e Intermediário</title>
+<style>
+  body { font-family: Arial; text-align: center; margin-top: 50px; }
+  input, button { padding: 8px; margin: 5px; font-size: 16px; }
+
+  /* Remover setas do input number */
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] {
+    -moz-appearance: textfield; /* Firefox */
+  }
+
+  #resultado { margin-top: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Maior, Menor e Intermediário</h2>
+<p>Digite três números:</p>
+
+<input type="number" id="n1" placeholder="Primeiro número" step="any"><br>
+<input type="number" id="n2" placeholder="Segundo número" step="any"><br>
+<input type="number" id="n3" placeholder="Terceiro número" step="any"><br>
+
+<button onclick="mostrarOrdem()">Mostrar Resultados</button>
+
+<p id="resultado"></p>
+
+<script>
+function mostrarOrdem() {
+  let n1 = parseFloat(document.getElementById("n1").value);
+  let n2 = parseFloat(document.getElementById("n2").value);
+  let n3 = parseFloat(document.getElementById("n3").value);
+
+  if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+    document.getElementById("resultado").innerText = "Digite números válidos!";
+    return;
+  }
+
+  let numeros = [n1, n2, n3];
+  numeros.sort((a, b) => a - b);
+
+  document.getElementById("resultado").innerText =
+    "Menor: " + numeros[0] + " | Intermediário: " + numeros[1] + " | Maior: " + numeros[2];
+}
+</script>
+
+</body>
+</html>
+

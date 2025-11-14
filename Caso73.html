@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Sobrenome</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Sobrenome do Nome</h2>
+<input id="nome" placeholder="Digite o nome completo">
+<button onclick="sobrenome()">Mostrar Sobrenome</button>
+<pre id="res"></pre>
+<script>
+function sobrenome(){
+  let n=document.getElementById("nome").value.trim().split(" ");
+  res.innerText=n[n.length-1];
+}
+</script>
+</body>
+</html>

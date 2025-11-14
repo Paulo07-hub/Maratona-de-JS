@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><title>Número 3025</title>
+<style>body{text-align:center;font-family:Arial;margin-top:50px}button{padding:8px;margin:5px}</style>
+</head>
+<body>
+<h2>Números com característica de 3025</h2>
+<button onclick="achar()">Mostrar</button>
+<p id="res"></p>
+<script>
+function achar(){
+ let lista=[];
+ for(let n=1000;n<=9999;n++){
+   let a=Math.floor(n/100);
+   let b=n%100;
+   let s=a+b;
+   if(s*s===n) lista.push(n);
+ }
+ res.innerText="Números: "+lista.join(", ");
+}
+</script>
+</body>
+</html>

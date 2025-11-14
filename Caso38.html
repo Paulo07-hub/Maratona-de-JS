@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Fatorial</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button,input{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:60%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Fatorial</h2>
+<input type="number" id="num" placeholder="Digite um número">
+<button onclick="fatorial()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function fatorial(){
+  let n=parseInt(num.value);
+  if(n<0){ res.innerText="Número inválido."; return; }
+  let fat=1;
+  for(let i=2;i<=n;i++) fat*=i;
+  res.innerText=`${n}! = ${fat}`;
+}
+</script>
+</body>
+</html>

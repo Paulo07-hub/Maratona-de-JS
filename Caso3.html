@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tipo de Triângulo</title>
+<style>
+  body { font-family: Arial; text-align: center; margin-top: 50px; }
+  input, button { padding: 8px; margin: 5px; font-size: 16px; }
+
+  /* Remover setas do input number */
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type=number] {
+    -moz-appearance: textfield; /* Firefox */
+  }
+
+  #resultado { margin-top: 10px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Verificar Tipo de Triângulo</h2>
+<p>Digite três lados:</p>
+
+<input type="number" id="x" placeholder="Lado X"><br>
+<input type="number" id="y" placeholder="Lado Y"><br>
+<input type="number" id="z" placeholder="Lado Z"><br>
+
+<button onclick="verificarTriangulo()">Verificar</button>
+
+<p id="resultado"></p>
+
+<script>
+function verificarTriangulo() {
+  let x = parseFloat(document.getElementById("x").value);
+  let y = parseFloat(document.getElementById("y").value);
+  let z = parseFloat(document.getElementById("z").value);
+
+  if (isNaN(x) || isNaN(y) || isNaN(z) || x <= 0 || y <= 0 || z <= 0) {
+    document.getElementById("resultado").innerText = "Digite valores válidos e positivos.";
+    return;
+  }
+
+  if (x + y > z && x + z > y && y + z > x) {
+    if (x === y && y === z) {
+      document.getElementById("resultado").innerText = "É um triângulo equilátero.";
+    } else if (x === y || x === z || y === z) {
+      document.getElementById("resultado").innerText = "É um triângulo isósceles.";
+    } else {
+      document.getElementById("resultado").innerText = "É um triângulo escaleno.";
+    }
+  } else {
+    document.getElementById("resultado").innerText = "Os valores não formam um triângulo.";
+  }
+}
+</script>
+
+</body>
+</html>

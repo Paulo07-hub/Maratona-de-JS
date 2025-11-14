@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Fibonacci 20 termos</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:40px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Série de Fibonacci - 20 termos</h2>
+<button onclick="fibonacci()">Gerar</button>
+<pre id="res"></pre>
+<script>
+function fibonacci(){
+  let a=0, b=1;
+  let texto = a + ", " + b;
+  for(let i=3;i<=20;i++){
+    let c = a+b;
+    texto+=", "+c;
+    a=b; b=c;
+  }
+  res.innerText=texto;
+}
+</script>
+</body>
+</html>

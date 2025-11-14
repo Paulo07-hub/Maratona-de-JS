@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Soma e Média</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:40px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:70%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Soma e Média com sentinela 9999</h2>
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let soma=0, cont=0;
+  while(true){
+    let n=parseFloat(prompt("Digite um número (9999 para encerrar):"));
+    if(n===9999) break;
+    soma+=n; cont++;
+  }
+  let media=(cont>0)?(soma/cont).toFixed(2):0;
+  res.innerText=`Soma = ${soma}\nMédia = ${media}`;
+}
+</script>
+</body>
+</html>

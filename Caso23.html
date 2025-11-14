@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Triângulo de #</title>
+<style>
+    body {
+        font-family: monospace;
+        text-align: center;
+        margin-top: 50px;
+    }
+    input, button {
+        padding: 8px;
+        margin: 5px;
+    }
+    pre {
+        text-align: center;
+        font-size: 18px;
+        line-height: 1.2;
+    }
+</style>
+</head>
+<body>
+
+<h2>Triângulo com #</h2>
+<input type="number" id="baseInput" placeholder="Digite a base (5-15)">
+<button onclick="desenharTriangulo()">Desenhar Triângulo</button>
+
+<pre id="triangulo"></pre>
+
+<script>
+function desenharTriangulo() {
+    let base = parseInt(document.getElementById("baseInput").value);
+    let tri = "";
+
+    if (isNaN(base) || base < 5 || base > 15) {
+        alert("Digite um número entre 5 e 15!");
+        return;
+    }
+
+    for (let i = 1; i <= base; i += 2) {
+        let espacos = " ".repeat((base - i) / 2);
+        tri += espacos + "#".repeat(i) + "\n";
+    }
+
+    document.getElementById("triangulo").innerText = tri;
+}
+</script>
+
+</body>
+</html>

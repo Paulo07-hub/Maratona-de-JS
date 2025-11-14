@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Grãos de Trigo</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:50px}
+button{padding:8px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}
+</style>
+</head>
+<body>
+<h2>Grãos de Trigo no Tabuleiro</h2>
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let total=0;
+  let grãos=1;
+  for(let i=1;i<=64;i++){
+    total+=grãos;
+    grãos*=2;
+  }
+  res.innerText=`Total de grãos recebidos: ${total}`;
+}
+</script>
+</body>
+</html>

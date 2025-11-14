@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Palíndromas Mútuos</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+input,button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Palíndromas Mútuos</h2>
+<input id="s1" placeholder="Primeira string">
+<input id="s2" placeholder="Segunda string">
+<button onclick="mutuos()">Verificar</button>
+<pre id="res"></pre>
+<script>
+function mutuos(){
+  let a=document.getElementById("s1").value.toLowerCase();
+  let b=document.getElementById("s2").value.toLowerCase().split("").reverse().join("");
+  res.innerText = a===b ? "São palíndromas mútuas" : "Não são palíndromas mútuas";
+}
+</script>
+</body>
+</html>

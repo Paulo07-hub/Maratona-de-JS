@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Conversão de Tempo</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-top: 50px;
+}
+input, button {
+  padding: 5px;
+  margin: 5px;
+  width: 200px;
+}
+
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+#res {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h2>Conversão de Segundos em Horas, Minutos e Segundos</h2>
+<input id="segundos" type="number" placeholder="Digite o tempo em segundos">
+<br>
+<button onclick="converter()">Converter</button>
+<div id="res"></div>
+
+<script>
+function converter() {
+  let totalSeg = parseInt(document.getElementById("segundos").value);
+  if (isNaN(totalSeg) || totalSeg < 0) {
+    res.innerText = "Por favor, digite um número válido de segundos.";
+    return;
+  }
+
+  let horas = Math.floor(totalSeg / 3600);
+  let minutos = Math.floor((totalSeg % 3600) / 60);
+  let segundos = totalSeg % 60;
+
+  res.innerText = `${horas} hora(s), ${minutos} minuto(s) e ${segundos} segundo(s)`;
+}
+</script>
+</body>
+</html>

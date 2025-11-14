@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Soma ímpares múltiplos de 3</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+button{padding:5px;margin:5px}
+pre{background:#f4f4f4;padding:10px;border-radius:8px;width:50%;margin:auto}
+</style>
+</head>
+<body>
+<h2>Soma de números ímpares múltiplos de 3 até 500</h2>
+<button onclick="somar()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function somar(){
+  let soma=0;
+  for(let i=1;i<=500;i+=2){
+    if(i%3===0) soma+=i;
+  }
+  res.innerText="Soma: "+soma;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Médias Alunos</title>
+<style>body{text-align:center;font-family:Arial;margin-top:30px}button{padding:8px;margin:5px}pre{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;text-align:left}</style>
+</head>
+<body>
+<h2>Média de Altura e Idade</h2>
+<button onclick="calcular()">Calcular</button>
+<pre id="res"></pre>
+<script>
+function calcular(){
+  let somaAltMenor170=0, qtdMenor170=0;
+  let somaIdadeMais20=0, qtdMais20=0;
+  for(let i=1;i<=45;i++){
+    let idade=parseInt(prompt(`Aluno ${i} - Idade:`));
+    let altura=parseFloat(prompt(`Aluno ${i} - Altura (m):`));
+    if(altura<1.7){ somaAltMenor170+=idade; qtdMenor170++; }
+    if(idade>20){ somaIdadeMais20+=altura; qtdMais20++; }
+  }
+  let mediaIdadeMenor170=qtdMenor170? (somaAltMenor170/qtdMenor170).toFixed(2):0;
+  let mediaAltMais20=qtdMais20? (somaIdadeMais20/qtdMais20).toFixed(2):0;
+  res.innerText=`Idade média alunos <1,70m: ${mediaIdadeMenor170}\nAltura média alunos >20 anos: ${mediaAltMais20}`;
+}
+</script>
+</body>
+</html>

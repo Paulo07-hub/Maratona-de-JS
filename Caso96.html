@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Texto Comentário</title>
+<style>
+body{text-align:center;font-family:Arial;margin-top:30px}
+textarea{width:80%;height:150px;margin:10px;}
+#res{background:#f4f4f4;padding:10px;border-radius:8px;width:80%;margin:auto;white-space:pre-wrap;}
+.comment{color:red;}
+</style>
+</head>
+<body>
+<h2>Mudar cor de comentários</h2>
+<textarea id="txt" placeholder="Digite algo com /*comentário*/"></textarea><br>
+<button onclick="colorir()">Mostrar</button>
+<div id="res"></div>
+<script>
+function colorir(){
+  let t=document.getElementById("txt").value;
+  let html=t.replace(/\/\*([\s\S]*?)\*\//g,'<span class="comment">/*$1*/</span>');
+  document.getElementById("res").innerHTML=html;
+}
+</script>
+</body>
+</html>

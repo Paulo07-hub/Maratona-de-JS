@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<htm lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Números Amigáveis</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 {
+    color: #333;
+  }
+  button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+  #resultado {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<h1>Pares de Números Amigáveis (1 a 100000)</h1>
+<button onclick="encontrarAmigaveis()">Encontrar Pares</button>
+
+<div id="resultado"></div>
+
+<script>
+function somaDivisores(n) {
+  let soma = 1;
+  for (let i = 2; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) {
+      soma += i;
+      if (i !== n / i) soma += n / i;
+    }
+  }
+  return soma;
+}
+
+function encontrarAmigaveis() {
+  const limite = 100000;
+  const resultadoDiv = document.getElementById("resultado");
+  resultadoDiv.innerHTML = "Procurando... (isso pode demorar um pouco)";
+  setTimeout(() => {
+    let pares = [];
+    for (let a = 2; a <= limite; a++) {
+      let b = somaDivisores(a);
+      if (b > a && b <= limite) {
+        if (somaDivisores(b) === a) {
+          pares.push(`(${a}, ${b})`);
+        }
+      }
+    }
+    resultadoDiv.innerHTML = pares.length
+      ? "<b>Pares encontrados:</b><br>" + pares.join("<br>")
+      : "Nenhum par encontrado.";
+  }, 100);
+}
+</script>
+
+</body>
+</html>

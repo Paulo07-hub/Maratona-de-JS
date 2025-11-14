@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabuada</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    /* Remove as setas dos inputs numéricos */
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield; /* Para Firefox */
+    }
+  </style>
+</head>
+<body>
+  <h2>Tabuada Personalizada</h2>
+  <input type="number" id="num" placeholder="Número">
+  <input type="number" id="inicio" placeholder="Começar em">
+  <input type="number" id="fim" placeholder="Terminar em">
+  <br>
+  <button onclick="tabuada()">Gerar</button>
+  <p id="res"></p>
+
+  <script>
+    function tabuada() {
+      let n = parseInt(num.value);
+      let i = parseInt(inicio.value);
+      let f = parseInt(fim.value);
+
+      if (isNaN(n) || isNaN(i) || isNaN(f)) {
+        res.innerText = "Por favor, preencha todos os campos.";
+        return;
+      }
+
+      if (f < i) {
+        res.innerText = "Erro: o valor final é menor que o inicial.";
+        return;
+      }
+
+      let texto = `Tabuada do ${n} de ${i} a ${f}:\n`;
+      for (let c = i; c <= f; c++) {
+        texto += `${n} x ${c} = ${n * c}\n`;
+      }
+
+      res.innerText = texto;
+    }
+  </script>
+</body>
+</html>

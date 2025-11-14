@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><meta charset="UTF-8"><title>Soma de Dígitos</title>
+<style>body{text-align:center;font-family:Arial;margin-top:50px}input,button{padding:8px;margin:5px}</style>
+</head>
+<body>
+<h2>Soma de Dígitos</h2>
+<input id="num" placeholder="ex: 1234">
+<button onclick="somar()">Somar</button>
+<p id="res"></p>
+<script>
+function somar(){
+ let soma=0;
+ for(let c of num.value) soma+=parseInt(c);
+ res.innerText="Soma: "+soma;
+}
+</script>
+</body>
+</html>
